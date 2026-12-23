@@ -24,7 +24,7 @@
       - That's it. The <video> tag below already points at those paths. If the
         file is missing, the animated gradient fallback shows automatically.
 
-  (2) ACTIVATE EMAIL DELIVERY OF WAITLIST SIGNUPS  →  dahoamsmart@gmail.com
+  (2) ACTIVATE EMAIL DELIVERY OF WAITLIST SIGNUPS  →  kontakt@dahoamsmart.de
       A static HTML page cannot send email on its own. Signups reach the
       inbox one of two ways. THE ONE MANUAL STEP is to paste your endpoint ID
       into the FORM_ENDPOINT constant in the <script> at the bottom of this
@@ -35,7 +35,7 @@
         • Create a free form at Formspree and choose the EU data region
           (https://formspree.io — EU/GDPR region), OR self-host a form relay
           such as https://github.com/formspree/formspree or Listmonk.
-        • Set the form's target email to  dahoamsmart@gmail.com.
+        • Set the form's target email to  kontakt@dahoamsmart.de.
         • Enable the provider's DOUBLE-OPT-IN / confirmation-email feature so
           each subscriber must click a confirmation link before they are added
           (DSGVO Art. 6 Abs. 1 lit. a). The backend sends that email, not this
@@ -48,7 +48,7 @@
 
       FALLBACK — zero-dependency mailto: (works immediately, no backend):
         • If FORM_ENDPOINT is left blank, submitting opens the visitor's mail
-          client with a pre-filled message to dahoamsmart@gmail.com containing
+          client with a pre-filled message to kontakt@dahoamsmart.de containing
           the email, optional name and consent timestamp.
         • NOTE: mailto is NOT ideal — it relies on the visitor having a mail
           client, sends nothing automatically, and cannot perform a true
@@ -709,15 +709,15 @@
         </p>
 
         <!--
-          ================= WAITLIST FORM → dahoamsmart@gmail.com =================
+          ================= WAITLIST FORM → kontakt@dahoamsmart.de =================
           Submissions reach the owner's inbox via the JS handler at the bottom
           of this file. Behaviour depends on the FORM_ENDPOINT constant there:
             • FORM_ENDPOINT set  → POSTs email + name + consent timestamp to an
               EU/DSGVO-friendly form backend (e.g. Formspree EU) whose target
-              inbox is dahoamsmart@gmail.com. The backend sends the real
+              inbox is kontakt@dahoamsmart.de. The backend sends the real
               Double-Opt-In confirmation email.
             • FORM_ENDPOINT blank → falls back to a mailto: draft addressed to
-              dahoamsmart@gmail.com (works with no backend, but cannot do a
+              kontakt@dahoamsmart.de (works with no backend, but cannot do a
               true DOI — see the README block at the top of this file).
           The required, non-pre-checked consent checkbox gates submission in
           both cases. DSGVO: an AVV/DPA with the form provider is required and
@@ -757,8 +757,8 @@
           </button>
 
           <p class="form-note">
-            Double-Opt-In: Nach dem Absenden erhalten Sie eine E-Mail zur
-            Bestätigung Ihrer Anmeldung. * Pflichtfelder.
+            Double-Opt-In: Nach dem Absenden erhalten Sie eine E-Mail von
+            hallo@dahoamsmart.de zur Bestätigung Ihrer Anmeldung. * Pflichtfelder.
           </p>
         </form>
 
@@ -959,7 +959,7 @@
         <h3>Kontakt</h3>
         <p>
           Telefon: 017647372035<br />
-          E-Mail: dahoamsmart@gmail.com
+          E-Mail: <a href="mailto:kontakt@dahoamsmart.de">kontakt@dahoamsmart.de</a>
         </p>
 
         <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
@@ -1001,23 +1001,24 @@
           Verantwortlich im Sinne der DSGVO ist:<br />
           Varun Kumar,
           Siedlerstr. 9a,
-          82140 Olching, E-Mail: dahoamsmart@gmail.com.
+          82140 Olching, E-Mail: <a href="mailto:kontakt@dahoamsmart.de">kontakt@dahoamsmart.de</a>.
         </p>
 
         <h3>2. Hosting</h3>
         <p>
-          Diese Website wird bei GitHub Pages gehostet, einem Dienst der
-          GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107,
-          USA (ein Unternehmen der Microsoft Corporation). Beim Aufruf der
-          Seite verarbeitet GitHub automatisch Server-Logdaten, darunter die
-          IP-Adresse der Besucherin bzw. des Besuchers, um die Auslieferung
-          der Seite technisch zu ermöglichen und die Sicherheit zu
-          gewährleisten.
+          Diese Website wird über Cloudflare Pages bereitgestellt, einen Dienst
+          der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA.
+          Beim Aufruf der Seite verarbeitet Cloudflare automatisch
+          Server-Logdaten, darunter die IP-Adresse der Besucherin bzw. des
+          Besuchers, um die Auslieferung der Seite technisch zu ermöglichen
+          und die Sicherheit zu gewährleisten. E-Mails an Adressen unter
+          dahoamsmart.de werden ebenfalls über Cloudflare (Email Routing) an
+          unser Postfach weitergeleitet.
         </p>
         <p>
           Die damit verbundene Übermittlung von Daten in die USA stützt sich
-          auf das EU-US Data Privacy Framework; GitHub bzw. Microsoft ist
-          unter diesem Rahmen zertifiziert. Rechtsgrundlage für den Einsatz des
+          auf das EU-US Data Privacy Framework; Cloudflare ist unter diesem
+          Rahmen zertifiziert. Rechtsgrundlage für den Einsatz des
           Hosters ist unser berechtigtes Interesse an einer sicheren,
           zuverlässigen und kostengünstigen Bereitstellung dieser Seite gemäß
           <strong>Art. 6 Abs. 1 lit. f DSGVO</strong>. Ein Wechsel zu einem in
@@ -1052,8 +1053,8 @@
 
         <h3>6. Double-Opt-In-Verfahren</h3>
         <p>
-          Nach dem Absenden des Formulars erhalten Sie eine E-Mail mit einem
-          Bestätigungslink. Erst nach Ihrem Klick auf diesen Link nehmen wir
+          Nach dem Absenden des Formulars erhalten Sie von
+          hallo@dahoamsmart.de eine E-Mail mit einem Bestätigungslink. Erst nach Ihrem Klick auf diesen Link nehmen wir
           Sie in die Warteliste auf (Double-Opt-In). So stellen wir sicher,
           dass die angegebene Adresse tatsächlich Ihnen gehört.
         </p>
@@ -1070,7 +1071,7 @@
         <p>
           Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft
           widerrufen und die Löschung Ihrer Daten verlangen — formlos per
-          E-Mail an dahoamsmart@gmail.com. Die
+          E-Mail an <a href="mailto:kontakt@dahoamsmart.de">kontakt@dahoamsmart.de</a>. Die
           Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt
           unberührt.
         </p>
@@ -1206,11 +1207,11 @@
     // ===================== WAITLIST FORM DELIVERY =====================
     // THE ONE MANUAL STEP: paste your EU/DSGVO-friendly form-backend endpoint
     // between the quotes below (e.g. "https://formspree.io/f/abcdwxyz"), with
-    // its target inbox set to dahoamsmart@gmail.com and Double-Opt-In enabled.
+    // its target inbox set to kontakt@dahoamsmart.de and Double-Opt-In enabled.
     // Leave it as "" to use the zero-dependency mailto: fallback (not ideal
     // for DOI — see the README block at the top of this file).
     const FORM_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxxxx"
-    const OWNER_EMAIL   = "dahoamsmart@gmail.com";
+    const OWNER_EMAIL   = "kontakt@dahoamsmart.de";
 
     const form = document.getElementById('waitlist-form');
     const success = document.getElementById('form-success');
