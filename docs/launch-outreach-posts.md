@@ -2,7 +2,7 @@
 
 Fertige Textbausteine (Deutsch) für die Beta-Warteliste auf **[https://dahoamsmart.de](https://dahoamsmart.de)**
 
-**Region:** Olching, Gröbenzell, Puchheim, Germering, Fürstenfeldbruck (FFB-Land) **Ziel:** lokale Hausbesitzer:innen für die kostenlose, unverbindliche Beta-Warteliste gewinnen **Kontakt:** [dahoamsmart@gmail.com](mailto:dahoamsmart@gmail.com)
+**Region:** Olching, Gröbenzell, Puchheim, Germering, Fürstenfeldbruck (FFB-Land) **Ziel:** lokale Hausbesitzer:innen für die kostenlose, unverbindliche Beta-Warteliste gewinnen **Kontakt:** [kontakt@dahoamsmart.de](mailto:kontakt@dahoamsmart.de)
 
 > ⚠️ **Bitte beim Posten beachten (DE-risked / UWG-safe):** Keine konkreten €- oder %-Einsparversprechen. Keine Aussage, dass wir die 230V-/Elektroinstallation selbst machen (das übernimmt der Elektrofachbetrieb der Kund:innen). Nur ehrliche Knappheit ("kleine Beta-Gruppe"). Nachbarschaftlich, nicht werblich.
 
