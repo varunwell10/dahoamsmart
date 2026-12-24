@@ -12,7 +12,8 @@
   3 O 17493/20).
 
   The hero panel "Ein Tag im Kinderzimmer" shows a live window (with a
-  radiator that glows by heating level and a lamp) plus house
+  radiator that glows by heating level, a lamp and a
+  ventilation unit whose fan slows down at night) plus house
   mode, heating, ventilation and light for the current time in Olching;
   visitors can scrub through a sample day. The rules live in the DAY PLAN
   block in the <script> at the bottom. They are an illustration, not a
@@ -279,6 +280,9 @@
     #shutter { transition: transform 1.6s cubic-bezier(.45, 0, .2, 1); }
     #roomlight, #bulb, #heataura { transition: opacity 1.2s ease; }
     #shade, #ribs, #trv { transition: fill 1.2s ease; }
+    #fan { transform-box: view-box; transform-origin: 400px 72px; animation: fanspin 2.2s linear infinite; }
+    .vent-night #fan { animation-duration: 9s; }
+    @keyframes fanspin { to { transform: rotate(360deg); } }
     .no-anim #shutter, .no-anim #roomlight, .no-anim #bulb, .no-anim #heataura,
     .no-anim #shade, .no-anim #ribs, .no-anim #trv { transition: none; }
     .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--anthrazit); }
@@ -301,6 +305,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       #shutter, #roomlight, #bulb, #heataura, #shade, #ribs, #trv { transition: none; }
+      #fan { animation: none; }
       .readout div.changed { animation: none; }
     }
 
@@ -573,6 +578,17 @@
             <rect x="300" y="466" width="10" height="8" fill="#A3ABB0"/>
             <rect x="308" y="452" width="20" height="36" rx="5" fill="#F7F8F8" stroke="#A3ABB0" stroke-width="2"/>
             <circle id="trv" cx="318" cy="462" r="3" fill="#A3ABB0"/>
+
+            <!-- decentralised wall ventilation unit: fan speed follows the Lüftung row -->
+            <circle cx="400" cy="72" r="30" fill="#F7F8F8" stroke="#A3ABB0" stroke-width="2"/>
+            <circle cx="400" cy="72" r="22" fill="#DDE2E4"/>
+            <g id="fan" fill="#8E979C">
+              <path d="M400 72c-2-9 0-17 7-19 4 5 1 13-7 19z"/>
+              <path d="M400 72c-2-9 0-17 7-19 4 5 1 13-7 19z" transform="rotate(120 400 72)"/>
+              <path d="M400 72c-2-9 0-17 7-19 4 5 1 13-7 19z" transform="rotate(240 400 72)"/>
+              <circle cx="400" cy="72" r="4" fill="#5E676C"/>
+            </g>
+            <circle id="ventled" cx="400" cy="110" r="2.5" fill="#4CAF7A"/>
 
             <!-- floor lamp: on when the family has the light on -->
             <circle id="bulb" cx="400" cy="206" r="56" fill="url(#bulbglow)" opacity="0"/>
@@ -1234,6 +1250,9 @@
         ribs.setAttribute('fill', ['#E3E7E9', '#EFDCCB', '#F0C5A2', '#EDA272'][lv]);
         heataura.setAttribute('opacity', [0, .35, .6, 1][lv]);
         trv.setAttribute('fill', lv ? '#F2A65A' : '#A3ABB0');
+        const ventNight = /Nacht/.test(v.vent);
+        demo.classList.toggle('vent-night', ventNight);
+        $('ventled').setAttribute('fill', ventNight ? '#5B8FD6' : '#4CAF7A');
 
         const sky = skyAt(t, s);
         skyTop.setAttribute('stop-color', sky.c[0]);
