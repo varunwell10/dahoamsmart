@@ -11,7 +11,8 @@
   /fonts, so no visitor IP is sent to Google (DSGVO, cf. LG München I,
   3 O 17493/20).
 
-  The hero panel "Ein Tag im Kinderzimmer" shows a live window plus house
+  The hero panel "Ein Tag im Kinderzimmer" shows a live window (with a
+  radiator that glows by heating level and a lamp) plus house
   mode, heating, ventilation and light for the current time in Olching;
   visitors can scrub through a sample day. The rules live in the DAY PLAN
   block in the <script> at the bottom. They are an illustration, not a
@@ -57,7 +58,11 @@
   <title>Dahoam Smart · Smart Home lokal nachrüsten · Olching</title>
 
   <link rel="canonical" href="https://dahoamsmart.de/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#F1F3F2" />
 
   <meta property="og:type" content="website" />
@@ -91,7 +96,7 @@
         "name": "Dahoam Smart",
         "alternateName": "DahoamSmart",
         "url": "https://dahoamsmart.de/",
-        "logo": "https://dahoamsmart.de/favicon.svg",
+        "logo": "https://dahoamsmart.de/favicon-512.png",
         "image": "https://dahoamsmart.de/og-image.png",
         "description": "Lokales, herstellerunabhängiges Smart Home zum Nachrüsten: Rollläden, Heizung, Lüftung und Licht arbeiten zusammen – ohne Cloud-Zwang.",
         "email": "kontakt@dahoamsmart.de",
@@ -266,13 +271,16 @@
       margin-top: clamp(44px, 6vw, 80px);
       background: var(--white); border: 1px solid var(--rule); border-radius: 10px;
       padding: clamp(20px, 3.2vw, 40px);
-      display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
       gap: 24px clamp(28px, 5vw, 72px); align-items: start;
     }
     .day-controls { grid-column: 1 / -1; }
     .window { display: block; width: 100%; height: auto; }
     #shutter { transition: transform 1.6s cubic-bezier(.45, 0, .2, 1); }
-    .no-anim #shutter { transition: none; }
+    #roomlight, #bulb, #heataura { transition: opacity 1.2s ease; }
+    #shade, #ribs, #trv { transition: fill 1.2s ease; }
+    .no-anim #shutter, .no-anim #roomlight, .no-anim #bulb, .no-anim #heataura,
+    .no-anim #shade, .no-anim #ribs, .no-anim #trv { transition: none; }
     .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--anthrazit); }
     .day-head h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1.05; }
     .demo-time { font: 600 clamp(2.5rem, 4vw, 3.5rem)/1 var(--display); font-variant-numeric: tabular-nums; }
@@ -288,11 +296,11 @@
     .caption { min-height: 3.2em; margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.45; max-width: 34em; }
     @media (max-width: 760px) {
       .day { grid-template-columns: 1fr; }
-      .day-window { max-width: 320px; }
+      .day-window { max-width: 380px; }
       .readout div { grid-template-columns: 7.5em 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #shutter { transition: none; }
+      #shutter, #roomlight, #bulb, #heataura, #shade, #ribs, #trv { transition: none; }
       .readout div.changed { animation: none; }
     }
 
@@ -503,7 +511,7 @@
            Everything shown follows the DAY PLAN in the script below. -->
       <section class="day" id="demo" aria-labelledby="day-h">
         <div class="day-window">
-          <svg class="window" viewBox="0 0 360 422" aria-hidden="true">
+          <svg class="window" viewBox="0 0 440 524" aria-hidden="true">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
                 <stop id="sky-top" offset="0" stop-color="#6FAEE0"/>
@@ -515,7 +523,18 @@
                 <rect y="12" width="288" height="4" fill="#A3ABB0"/>
               </pattern>
               <clipPath id="opening"><rect x="36" y="44" width="288" height="352"/></clipPath>
+              <radialGradient id="roomglow" cx="400" cy="190" r="420" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/>
+                <stop offset=".55" stop-color="#FFE3A8" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bulbglow"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>
+              <radialGradient id="heatglow"><stop offset="0" stop-color="#F29A4A" stop-opacity=".55"/><stop offset="1" stop-color="#F29A4A" stop-opacity="0"/></radialGradient>
             </defs>
+            <!-- room wall + floor -->
+            <rect width="440" height="524" rx="6" fill="#ECEEED"/>
+            <rect id="roomlight" width="440" height="524" rx="6" fill="url(#roomglow)" opacity="0"/>
+            <rect y="506" width="440" height="18" fill="#D5DADC"/>
             <rect x="22" y="30" width="316" height="372" fill="#E1E5E4"/>
             <g clip-path="url(#opening)">
               <rect x="36" y="44" width="288" height="352" fill="url(#sky)"/>
@@ -536,6 +555,30 @@
             <rect x="14" y="40" width="332" height="4" fill="#B5BCC0"/>
             <rect x="10" y="396" width="340" height="12" fill="#C5CBCF"/>
             <rect x="10" y="408" width="340" height="4" fill="#A3ABB0"/>
+
+            <!-- radiator: glows with the heating level -->
+            <ellipse id="heataura" cx="180" cy="464" rx="150" ry="58" fill="url(#heatglow)" opacity="0"/>
+            <rect x="74" y="494" width="6" height="12" fill="#A3ABB0"/>
+            <rect x="280" y="494" width="6" height="12" fill="#A3ABB0"/>
+            <rect x="60" y="430" width="240" height="66" rx="5" fill="#C5CBCF"/>
+            <g id="ribs" fill="#E3E7E9">
+              <rect x="66" y="434" width="13" height="58" rx="4"/><rect x="85" y="434" width="13" height="58" rx="4"/>
+              <rect x="104" y="434" width="13" height="58" rx="4"/><rect x="123" y="434" width="13" height="58" rx="4"/>
+              <rect x="142" y="434" width="13" height="58" rx="4"/><rect x="161" y="434" width="13" height="58" rx="4"/>
+              <rect x="180" y="434" width="13" height="58" rx="4"/><rect x="199" y="434" width="13" height="58" rx="4"/>
+              <rect x="218" y="434" width="13" height="58" rx="4"/><rect x="237" y="434" width="13" height="58" rx="4"/>
+              <rect x="256" y="434" width="13" height="58" rx="4"/><rect x="275" y="434" width="13" height="58" rx="4"/>
+            </g>
+            <!-- smart radiator thermostat -->
+            <rect x="300" y="466" width="10" height="8" fill="#A3ABB0"/>
+            <rect x="308" y="452" width="20" height="36" rx="5" fill="#F7F8F8" stroke="#A3ABB0" stroke-width="2"/>
+            <circle id="trv" cx="318" cy="462" r="3" fill="#A3ABB0"/>
+
+            <!-- floor lamp: on when the family has the light on -->
+            <circle id="bulb" cx="400" cy="206" r="56" fill="url(#bulbglow)" opacity="0"/>
+            <rect x="398.5" y="200" width="3" height="300" fill="#33393D"/>
+            <ellipse cx="400" cy="502" rx="22" ry="5" fill="#33393D"/>
+            <path id="shade" d="M370 204h60l-11-50h-38z" fill="#D7DCDE" stroke="#B5BCC0" stroke-width="2"/>
           </svg>
         </div>
 
@@ -549,7 +592,7 @@
             <div data-k="blind"><dt>Rollladen</dt><dd id="r-blind">offen</dd></div>
             <div data-k="heat"><dt>Heizung</dt><dd id="r-heat">20&nbsp;°C</dd></div>
             <div data-k="vent"><dt>Lüftung</dt><dd id="r-vent">Automatik</dd></div>
-            <div data-k="light"><dt>Licht</dt><dd id="r-light">nach Bedarf</dd></div>
+            <div data-k="light"><dt>Licht</dt><dd id="r-light">aus</dd></div>
           </dl>
           <p class="caption" id="demo-caption" aria-live="polite"></p>
         </div>
@@ -1075,6 +1118,7 @@
       const $ = (id) => document.getElementById(id);
       const demo = $('demo'), range = $('demo-range'), ticks = $('demo-ticks');
       const shutter = $('shutter'), sun = $('sun');
+      const roomlight = $('roomlight'), bulb = $('bulb'), shade = $('shade'), ribs = $('ribs'), heataura = $('heataura'), trv = $('trv');
       const skyTop = $('sky-top'), skyBot = $('sky-bot');
       const skyline = $('skyline'), spire = $('spire');
       const timeEl = $('demo-time'), caption = $('demo-caption');
@@ -1094,12 +1138,12 @@
           text: 'Die Heizung wärmt das Kinderzimmer vor, bevor alle aufstehen.' });
         if (w - s.rise > 60) ev.push({ t: s.rise, set: {},
           text: 'Sonnenaufgang um ' + fmt(s.rise) + '. Der Rollladen bleibt zu, bis die Kinder aufstehen.' });
-        ev.push({ t: w, set: { mode: 'Zuhause', blind: 0, vent: 'Automatik', light: 'nach Bedarf' },
+        ev.push({ t: w, set: { mode: 'Zuhause', blind: 0, vent: 'Automatik', light: w < s.rise ? 'an' : 'aus' },
           text: day === 'school'
             ? 'Schultag: Um ' + fmt(w) + ' wechselt das Haus auf Zuhause und der Rollladen fährt hoch.'
             : 'Ferien: Ausschlafen. Erst um ' + fmt(w) + ' wechselt das Haus auf Zuhause und der Rollladen fährt hoch.' });
         if (day === 'school' && !summer) {
-          ev.push({ t: 7 * 60 + 30, set: { heat: deg('17', 'Sparen') },
+          ev.push({ t: 7 * 60 + 30, set: { heat: deg('17', 'Sparen'), light: 'aus' },
             text: 'Die Kinder sind in der Schule. Das Kinderzimmer spart so lange auf 17' + NBSP + '°C.' });
           ev.push({ t: 13 * 60 + 30, set: { heat: deg('20', 'Komfort') },
             text: 'Bis die Kinder heimkommen, ist das Zimmer wieder warm.' });
@@ -1113,9 +1157,9 @@
           ev.push({ t: 12 * 60, set: {},
             text: 'Winter: Die tiefe Sonne darf herein und wärmt mit. Sonnenschutz ist nicht nötig.' });
         }
-        ev.push({ t: s.set, set: { blind: 1 }, text: summer
-          ? 'Sonnenuntergang um ' + fmt(s.set) + '. Der Rollladen fährt runter.'
-          : 'Sonnenuntergang um ' + fmt(s.set) + '. Der Rollladen fährt runter und hält die Wärme drin.' });
+        ev.push({ t: s.set, set: { blind: 1, light: 'an' }, text: summer
+          ? 'Sonnenuntergang um ' + fmt(s.set) + '. Der Rollladen fährt runter, im Zimmer brennt Licht.'
+          : 'Sonnenuntergang um ' + fmt(s.set) + '. Der Rollladen fährt runter und hält die Wärme drin. Im Zimmer brennt Licht.' });
         ev.push({ t: BED, set: { mode: 'Schlafen', heat: nightHeat, vent: 'Nacht, leise', light: 'aus' },
           text: summer
             ? 'Gute Nacht: Hausmodus Schlafen. Licht aus, Lüftung leise.'
@@ -1181,6 +1225,15 @@
         if (st.ev.t === BED && t - BED > 90) text = state.events[0].text;
 
         shutter.style.transform = 'translateY(' + ((v.blind - 1) * OPENING_H) + 'px)';
+
+        const on = v.light === 'an';
+        roomlight.setAttribute('opacity', on ? 1 : 0);
+        bulb.setAttribute('opacity', on ? 1 : 0);
+        shade.setAttribute('fill', on ? '#FFD27A' : '#D7DCDE');
+        const lv = /Komfort/.test(v.heat) ? 3 : /Nacht/.test(v.heat) ? 2 : /Sparen/.test(v.heat) ? 1 : 0;
+        ribs.setAttribute('fill', ['#E3E7E9', '#EFDCCB', '#F0C5A2', '#EDA272'][lv]);
+        heataura.setAttribute('opacity', [0, .35, .6, 1][lv]);
+        trv.setAttribute('fill', lv ? '#F2A65A' : '#A3ABB0');
 
         const sky = skyAt(t, s);
         skyTop.setAttribute('stop-color', sky.c[0]);
